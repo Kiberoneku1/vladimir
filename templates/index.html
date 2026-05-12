@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+    <title> AI - Киносоветчик</title>
+  <title>Мой первый сайт с мозгами — Урок 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1> AI - Киносоветчик </h1>
+  <p>Введите фразу о своём настроениее. Искуственный интеллект подберет вам фильм.</p>
+  <form method="post">
+    <label for="message">Напиши, как ты себя чувствуешь:</label><br>
+    <textarea required id="message" name="message" rows="4" cols="50"
+              placeholder="Например: Сегодня у меня хорошее настроение!"></textarea><br>
+       {{ user_text }}
+    <button type="submit">Получить рекомендацию</button>
+  </form>
+  <p>После отправки тебя перенаправит на страницу с ответом сервера.</p>
+ {% if recommendation %}
+<div class="result">
+    <h3>Рекомендация: </h3>
+    <p>{{recommendation}}</p>
+</div>
+ {% endif %}
+</body>
+</html>
